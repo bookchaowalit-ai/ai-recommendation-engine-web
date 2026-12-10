@@ -22,6 +22,8 @@ const search = (value: string) => {
   });
 };
 const picks = () => [...host.querySelectorAll(".rd-row h3")].map((h) => h.textContent);
+const rows = () => [...host.querySelectorAll(".rd-row")] as HTMLElement[];
+const scores = () => [...host.querySelectorAll(".rd-row .as-pill")].map((pill) => pill.textContent);
 
 beforeEach(() => {
   host = document.createElement("div");
@@ -35,16 +37,44 @@ afterEach(() => {
 });
 
 describe("Ranking Desk on the App shell", () => {
-  it("opens on Learn with five picks, each with its working and score", () => {
-    expect($("h1")?.textContent).toBe("Find a useful next source");
-    expect(brief("Learn").getAttribute("aria-current")).toBe("true");
-    expect(picks()).toEqual(["Blog", "DevHub", "Linktree", "Portfolio", "TechSpace"]);
-    expect($(".rd-row p")?.textContent).toBe("Main sites × learn: +3");
-    expect($(".rd-row .as-pill")?.textContent).toBe("Score 3");
-    expect($(".rd-row a")?.getAttribute("href")).toBe("https://techblog.bookchaowalit.com");
+  it("opens on Make with two keywords, and the picks score differently", () => {
+    expect($("h1")?.textContent).toBe("Find a practical next move");
+    expect(brief("Make").getAttribute("aria-current")).toBe("true");
+    expect(($('input[type="search"]') as HTMLInputElement).value).toBe("json encoder");
+    expect(picks()).toEqual(["Base64 Encoder", "JSON Converter", "URL Encoder", "Cron Expression", "Date Calculator"]);
+    expect(scores()).toEqual(["Score 7", "Score 7", "Score 7", "Score 3", "Score 3"]);
+    expect(new Set(scores()).size).toBeGreaterThan(1);
+    expect($(".rd-row a")?.getAttribute("href")).toBe("https://devtools.bookchaowalit.com/base64");
     expect($(".rd-row a")?.getAttribute("target")).toBeNull();
     expect(host.textContent).toContain("not a model");
-    expect(host.textContent).toContain("catalog of 43 projects");
+    expect(host.textContent).toContain("catalog of 25 projects");
+  });
+
+  it("shows each pick's description and category under its name", () => {
+    expect(rows()[0].querySelector(".rd-desc")?.textContent).toBe("Encode and decode Base64 text in the browser, UTF-8 safe.");
+    expect(rows()[0].querySelector(".rd-cat")?.textContent).toBe("Dev tools");
+    expect(rows()[4].querySelector(".rd-cat")?.textContent).toBe("Content tools");
+  });
+
+  it("lists the signals behind each score and the signals add up to the score", () => {
+    const signals = (row: HTMLElement) => [...row.querySelectorAll(".rd-why li")].map((li) => li.textContent);
+    expect(signals(rows()[0])).toEqual(["Dev tools × make+3", "matches “encoder”+4"]);
+    expect(signals(rows()[1])).toEqual(["Dev tools × make+3", "matches “json”+4"]);
+    expect(signals(rows()[3])).toEqual(["Dev tools × make+3"]);
+    rows().forEach((row, index) => {
+      const sumText = row.querySelector(".rd-sum")!.textContent!;
+      expect(sumText).toMatch(/^Total: [\d +]+ = \d+$/);
+      const [parts, total] = sumText.replace("Total: ", "").split(" = ");
+      expect(parts.split(" + ").reduce((sum, points) => sum + Number(points), 0)).toBe(Number(total));
+      expect(Number(total)).toBe(Number(scores()[index]!.replace("Score ", "")));
+    });
+  });
+
+  it("states the tie-break on every tied row", () => {
+    // Base64 Encoder, JSON Converter and URL Encoder share 7; Cron Expression and Date Calculator share 3 with the other Make projects.
+    expect(rows()[0].querySelector(".rd-tie")?.textContent).toBe("Tied at 7 with 2 others; listed A to Z.");
+    expect(rows()[3].querySelector(".rd-tie")?.textContent).toBe("Tied at 3 with 7 others; listed A to Z.");
+    expect(host.textContent).toContain("Projects with the same score are listed A to Z by name");
   });
 
   it("switches the brief and the weights in the scoring note", () => {
@@ -57,12 +87,12 @@ describe("Ranking Desk on the App shell", () => {
   it("boosts keyword matches, counts per brief and offers a way out of an empty result", () => {
     search("regex");
     expect(picks()[0]).toBe("Regex Tester");
-    // A keyword-only pick names its category, since no category reason does.
-    expect($(".rd-row p")?.textContent).toBe("Dev tools · matches “regex”: +4");
+    expect(rows()[0].querySelector(".rd-why")?.textContent).toBe("Dev tools × make+3matches “regex”+4");
     expect($(".as-head p")?.textContent).toContain("with “regex”");
     search("zzzz");
-    // An unknown keyword adds nothing: Learn still lists the five main-site picks, and every brief counts its picks.
+    // An unknown keyword adds nothing: Make still lists five picks from its category, and every brief counts its picks.
     expect(picks()).toHaveLength(5);
+    expect(scores()).toEqual(["Score 3", "Score 3", "Score 3", "Score 3", "Score 3"]);
     expect([...host.querySelectorAll(".as-lists .as-count")].map((c) => c.textContent)).toEqual(["5", "5", "5"]);
   });
 

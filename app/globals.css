@@ -17,5 +17,11 @@ html, body { margin: 0; background: var(--as-bg); }
   .rd-row .as-pill { grid-column: 2; justify-self: start; }
   .rd-side-note { margin: 4px 0 0; }
 }
+/* Each pick: description and category under the name, then the signals that make up its score and their total. */
+.rd-cat { margin: 2px 0 0; color: var(--as-grey); font-size: 13px; font-weight: 600; }
+.rd-why { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 6px 0 0; padding: 0; list-style: none; color: var(--as-grey); font-size: 13px; }
+.rd-why span { margin-left: 6px; color: var(--as-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.rd-sum { color: var(--as-fg); font-size: 13px; font-variant-numeric: tabular-nums; }
+.rd-tie { font-size: 13px; }
 /* Windows contrast themes drop the pill tint: an edge keeps each pill readable as a pill. */
 @media (forced-colors: active) { .as-pill, .rd-rank { border: 1px solid CanvasText; } }
