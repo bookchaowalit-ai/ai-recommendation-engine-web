@@ -25,3 +25,34 @@ html, body { margin: 0; background: var(--as-bg); }
 .rd-tie { font-size: 13px; }
 /* Windows contrast themes drop the pill tint: an edge keeps each pill readable as a pill. */
 @media (forced-colors: active) { .as-pill, .rd-rank { border: 1px solid CanvasText; } }
+
+/*
+ * Ranking Desk identity (2026-12-11): warm paper, blue-black index ink, and the score as an inked badge.
+ * Only the App shell tokens are re-set here, so app-shell.css stays a clean copy of the shared shell.
+ * Contrast, light: --as-fg 14.2:1 on --as-bg / 15.7:1 on --as-surface; --as-muted 6.3:1 / 7.0:1 (5.6:1 on --as-selected);
+ * --as-accent 10.1:1 / 11.3:1; white on --as-button 11.5:1; --as-field-line 3.3:1 / 3.7:1.
+ * Dark: --as-fg 14.7:1 / 13.2:1; --as-muted 7.3:1 / 6.5:1 (5.3:1 on --as-selected); --as-accent 10.0:1 / 9.0:1;
+ * white on --as-button 6.8:1; --as-field-line 5.0:1 / 4.5:1. Focus ring = ink (light) or pale ink (dark), 10:1 on the page.
+ */
+:root {
+  --as-bg: #f5f0e6; --as-surface: #fffcf6; --as-fg: #18222d; --as-muted: #5c574d; --as-line: #e0d8c7; --as-field-line: #8a8375;
+  --as-hover: rgb(29 58 95 / 6%); --as-selected: #e9e2d3; --as-accent: #1d3a5f; --as-button: #1d3a5f; --as-button-hover: #152c49; --as-focus: #1d3a5f;
+  --as-grey: #4a463e; --as-grey-bg: #ece5d6;
+  --as-shadow: 0 1px 2px rgb(40 30 10 / 5%), 0 8px 24px rgb(40 30 10 / 6%);
+  --rd-score-bg: #1d3a5f; --rd-score-fg: #ffffff; --rd-rank-bg: #e4e9f0; --rd-rank-fg: #1d3a5f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --as-bg: #11151b; --as-surface: #1a2028; --as-fg: #ece6da; --as-muted: #a9a396; --as-line: #323a45; --as-field-line: #7d8693;
+    --as-hover: rgb(236 230 218 / 6%); --as-selected: #27303b; --as-accent: #9fc3ee; --as-button: #2f5d93; --as-button-hover: #3a6ca6; --as-focus: #9fc3ee;
+    --as-grey: #cfc8ba; --as-grey-bg: #27303b;
+    --rd-score-bg: #a9c6ea; --rd-score-fg: #0f1b2b; --rd-rank-bg: #24344a; --rd-rank-fg: #cfdff3;
+  }
+}
+/* Heading rhythm: a calmer, lighter title than the shell's 700, with section titles one step down. */
+.as-head h1 { font-weight: 600; letter-spacing: -.025em; }
+.as-brand { letter-spacing: -.01em; }
+.as-section-title { font-weight: 600; letter-spacing: -.01em; }
+/* Signature: the rank sits in an ink-tinted circle and the score is an inked badge with a larger figure (11.5:1 light, 9.9:1 dark). */
+.rd-rank { background: var(--rd-rank-bg); color: var(--rd-rank-fg); font-weight: 700; }
+.rd-row .as-pill { min-height: 30px; padding: 0 12px; border-radius: 8px; background: var(--rd-score-bg); color: var(--rd-score-fg); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
