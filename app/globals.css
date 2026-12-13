@@ -27,32 +27,86 @@ html, body { margin: 0; background: var(--as-bg); }
 @media (forced-colors: active) { .as-pill, .rd-rank { border: 1px solid CanvasText; } }
 
 /*
- * Ranking Desk identity (2026-12-11): warm paper, blue-black index ink, and the score as an inked badge.
+ * Ranking Desk identity (2026-12-11, second pass): the podium. Cool white and ink blue, a tall scoreboard face
+ * (Big Shoulders) for titles, ranks and scores over Public Sans, and gold / silver / bronze medals for places 1 to 3.
  * Only the App shell tokens are re-set here, so app-shell.css stays a clean copy of the shared shell.
- * Contrast, light: --as-fg 14.2:1 on --as-bg / 15.7:1 on --as-surface; --as-muted 6.3:1 / 7.0:1 (5.6:1 on --as-selected);
- * --as-accent 10.1:1 / 11.3:1; white on --as-button 11.5:1; --as-field-line 3.3:1 / 3.7:1.
- * Dark: --as-fg 14.7:1 / 13.2:1; --as-muted 7.3:1 / 6.5:1 (5.3:1 on --as-selected); --as-accent 10.0:1 / 9.0:1;
- * white on --as-button 6.8:1; --as-field-line 5.0:1 / 4.5:1. Focus ring = ink (light) or pale ink (dark), 10:1 on the page.
+ * Contrast, light: --as-fg 16.0:1 on --as-bg / 17.3:1 on --as-surface; --as-muted 6.6:1 / 7.2:1 (5.9:1 on --as-selected);
+ * --as-accent 9.3:1 / 10.0:1; white on --as-button 10.0:1; --as-field-line 4.0:1 / 4.4:1.
+ * Dark: --as-fg 16.2:1 / 14.8:1; --as-muted 8.9:1 / 8.1:1 (6.9:1 on --as-selected); --as-accent 10.4:1 / 9.5:1;
+ * white on --as-button 6.5:1; --as-field-line 5.2:1 / 4.7:1. Focus ring = ink (light) or pale ink (dark), 9:1+ on the page.
+ * Medals, light: gold text 9.7:1 on its disc, edge 5.3:1 on the card; silver 11.3:1, edge 5.4:1; bronze 8.0:1, edge 6.8:1.
+ * Dark: gold 9.4:1, edge 9.2:1; silver 9.9:1, edge 9.7:1; bronze 6.9:1, edge 6.3:1.
  */
 :root {
-  --as-bg: #f5f0e6; --as-surface: #fffcf6; --as-fg: #18222d; --as-muted: #5c574d; --as-line: #e0d8c7; --as-field-line: #8a8375;
-  --as-hover: rgb(29 58 95 / 6%); --as-selected: #e9e2d3; --as-accent: #1d3a5f; --as-button: #1d3a5f; --as-button-hover: #152c49; --as-focus: #1d3a5f;
-  --as-grey: #4a463e; --as-grey-bg: #ece5d6;
-  --as-shadow: 0 1px 2px rgb(40 30 10 / 5%), 0 8px 24px rgb(40 30 10 / 6%);
-  --rd-score-bg: #1d3a5f; --rd-score-fg: #ffffff; --rd-rank-bg: #e4e9f0; --rd-rank-fg: #1d3a5f;
+  --as-font: var(--font-rd-body), "Segoe UI", system-ui, sans-serif;
+  --rd-display: var(--font-rd-display), "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --as-bg: #f3f6fa; --as-surface: #ffffff; --as-fg: #0d1b2e; --as-muted: #4a5870; --as-line: #d5deea; --as-field-line: #6b7a90;
+  --as-hover: rgb(28 61 140 / 6%); --as-selected: #e3eaf5; --as-accent: #1c3d8c; --as-button: #1c3d8c; --as-button-hover: #142e6d; --as-focus: #1c3d8c;
+  --as-grey: #36445a; --as-grey-bg: #e6ebf2;
+  --as-shadow: none;
+  --rd-ink: #1c3d8c; --rd-score-bg: #1c3d8c; --rd-score-fg: #ffffff; --rd-rank-bg: #e3eaf5; --rd-rank-fg: #1c3d8c;
+  --rd-gold: #f4c542; --rd-gold-fg: #2e2100; --rd-gold-edge: #8a6500;
+  --rd-silver: #d3dbe5; --rd-silver-fg: #1a2330; --rd-silver-edge: #5d6b7e;
+  --rd-bronze: #e0a272; --rd-bronze-fg: #2b1405; --rd-bronze-edge: #8a4b1c;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --as-bg: #11151b; --as-surface: #1a2028; --as-fg: #ece6da; --as-muted: #a9a396; --as-line: #323a45; --as-field-line: #7d8693;
-    --as-hover: rgb(236 230 218 / 6%); --as-selected: #27303b; --as-accent: #9fc3ee; --as-button: #2f5d93; --as-button-hover: #3a6ca6; --as-focus: #9fc3ee;
-    --as-grey: #cfc8ba; --as-grey-bg: #27303b;
-    --rd-score-bg: #a9c6ea; --rd-score-fg: #0f1b2b; --rd-rank-bg: #24344a; --rd-rank-fg: #cfdff3;
+    --as-bg: #0a1220; --as-surface: #111c2f; --as-fg: #e9effa; --as-muted: #a7b4c9; --as-line: #24324a; --as-field-line: #7787a1;
+    --as-hover: rgb(166 193 255 / 7%); --as-selected: #1b2a44; --as-accent: #a6c1ff; --as-button: #3358b8; --as-button-hover: #3d66d0; --as-focus: #a6c1ff;
+    --as-grey: #cdd6e4; --as-grey-bg: #1b2a44;
+    --rd-ink: #a6c1ff; --rd-score-bg: #a6c1ff; --rd-score-fg: #0a1530; --rd-rank-bg: #1b2a44; --rd-rank-fg: #cfdcf5;
+    --rd-gold: #e6b93a; --rd-gold-fg: #231900; --rd-gold-edge: #e6b93a;
+    --rd-silver: #b9c4d2; --rd-silver-fg: #111a26; --rd-silver-edge: #b9c4d2;
+    --rd-bronze: #cf8f5f; --rd-bronze-fg: #1f0e03; --rd-bronze-edge: #cf8f5f;
   }
 }
-/* Heading rhythm: a calmer, lighter title than the shell's 700, with section titles one step down. */
-.as-head h1 { font-weight: 600; letter-spacing: -.025em; }
-.as-brand { letter-spacing: -.01em; }
-.as-section-title { font-weight: 600; letter-spacing: -.01em; }
-/* Signature: the rank sits in an ink-tinted circle and the score is an inked badge with a larger figure (11.5:1 light, 9.9:1 dark). */
-.rd-rank { background: var(--rd-rank-bg); color: var(--rd-rank-fg); font-weight: 700; }
-.rd-row .as-pill { min-height: 30px; padding: 0 12px; border-radius: 8px; background: var(--rd-score-bg); color: var(--rd-score-fg); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+/* Top bar: the brand in the scoreboard face, and a gold / silver / bronze podium rule along its bottom edge. */
+.as-top { border-bottom: 0; }
+.as-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--rd-gold) 0 33.4%, var(--rd-silver) 33.4% 66.7%, var(--rd-bronze) 66.7% 100%); }
+.as-brand { font-family: var(--rd-display); font-size: 24px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.as-brand small { font-family: var(--as-font); text-transform: none; letter-spacing: 0; }
+.as-top nav a { border-radius: 6px; font-weight: 600; }
+
+/* Titles: tall and tight, like a results board. Section titles one step down. */
+.as-head h1 { font-family: var(--rd-display); font-size: clamp(36px, 5vw, 48px); font-weight: 800; letter-spacing: .005em; line-height: 1.02; }
+.as-section-title { font-family: var(--rd-display); font-size: 26px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.as-search input { border-radius: 6px; }
+
+/* Briefs: square tabs with an ink bar on the open one, instead of soft pills. */
+.as-lists button { border-radius: 6px; }
+.as-lists button[aria-current="true"] { box-shadow: inset 4px 0 0 var(--rd-ink); }
+.as-side h2 { font-family: var(--rd-display); font-size: 16px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Lists: a flat plank with an ink top edge, no floating card shadow. */
+.as-list { border: 0; border-top: 4px solid var(--rd-ink); border-radius: 0 0 8px 8px; box-shadow: none; }
+.as-plain { border-radius: 6px; }
+
+/* Signature: places 1 to 3 stand on the podium. The rank becomes a medal disc on a ribbon notch, and the row
+   carries a stripe in the medal colour. Other ranks keep a plain ink-tinted disc. */
+.rd-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.rd-rank { position: relative; width: 40px; height: 40px; background: var(--rd-rank-bg); color: var(--rd-rank-fg); font-family: var(--rd-display); font-size: 22px; font-weight: 800; }
+.rd-row[data-place] { box-shadow: inset 6px 0 0 var(--rd-medal); }
+.rd-row[data-place] .rd-rank { margin-top: 10px; border: 2px solid var(--rd-medal-edge); background: var(--rd-medal); color: var(--rd-medal-fg); box-shadow: inset 0 0 0 3px rgb(255 255 255 / 35%); }
+.rd-row[data-place] .rd-rank::before { content: ""; position: absolute; z-index: -1; left: 50%; top: -14px; width: 20px; height: 18px; background: var(--rd-ink); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%); transform: translateX(-50%); }
+.rd-row[data-place] .rd-rank { isolation: isolate; }
+.rd-row[data-place="1"] { --rd-medal: var(--rd-gold); --rd-medal-fg: var(--rd-gold-fg); --rd-medal-edge: var(--rd-gold-edge); }
+.rd-row[data-place="2"] { --rd-medal: var(--rd-silver); --rd-medal-fg: var(--rd-silver-fg); --rd-medal-edge: var(--rd-silver-edge); }
+.rd-row[data-place="3"] { --rd-medal: var(--rd-bronze); --rd-medal-fg: var(--rd-bronze-fg); --rd-medal-edge: var(--rd-bronze-edge); }
+.rd-row { padding-left: 18px; }
+.rd-row h3 a { font-size: 17px; font-weight: 700; }
+
+/* The score stays an inked badge, now set as a scoreboard figure (10.0:1 light, 10.1:1 dark). */
+.rd-row .as-pill { min-height: 34px; padding: 0 12px; border-radius: 4px; background: var(--rd-score-bg); color: var(--rd-score-fg); font-family: var(--rd-display); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+.rd-why span { font-family: var(--rd-display); font-size: 16px; font-weight: 800; }
+@media (max-width: 760px) {
+  .rd-row { grid-template-columns: 44px minmax(0, 1fr); padding-left: 14px; }
+  .as-brand { font-size: 22px; }
+  /* On phones the open brief is already a filled chip; the ink bar would only add a stray edge. */
+  .as-lists button[aria-current="true"] { box-shadow: none; }
+}
+@media (forced-colors: active) {
+  .as-top::after { background: CanvasText; }
+  .rd-row[data-place] { box-shadow: none; border-left: 6px solid CanvasText; }
+  .rd-row[data-place] .rd-rank::before { background: CanvasText; }
+}

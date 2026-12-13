@@ -59,7 +59,7 @@ export function RankingDesk() {
               {results.map((item, index) => {
                 const sharing = ranked.filter((other) => other.score === item.score).length;
                 return (
-                  <li key={item.project.slug} className="as-row rd-row">
+                  <li key={item.project.slug} className="as-row rd-row" data-place={index < 3 ? index + 1 : undefined}>
                     <span className="rd-rank"><span className="as-sr">Rank </span>{index + 1}</span>
                     <div>
                       <h3><a href={item.project.url}>{item.project.name}</a></h3>
