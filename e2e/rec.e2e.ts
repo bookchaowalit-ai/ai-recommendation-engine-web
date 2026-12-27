@@ -85,9 +85,13 @@ test("ties are said out loud and listed A to Z; unmatched keywords still leave t
   const names = await picks(page).locator("h3").allInnerTexts();
   expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
 
+  const withoutKeywords = await picks(page).locator("h3").allInnerTexts();
   await keywords(page).fill("zzzzqqq");
   await expect(picks(page)).toHaveCount(5);
-  await expect(picks(page).first().locator(".rd-sum")).not.toContainText("keyword");
+  // The same five picks, each scored by its category alone: no keyword signal on any row.
+  await expect(page.getByText("Top 5 for ship with “zzzzqqq”")).toBeVisible();
+  expect(await picks(page).locator("h3").allInnerTexts()).toEqual(withoutKeywords);
+  await expect(page.locator(".rd-why li").filter({ hasText: "matches" })).toHaveCount(0);
 });
 
 test("the desk works with the keyboard alone", async ({ page }) => {
@@ -96,23 +100,26 @@ test("the desk works with the keyboard alone", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(brief(page, "Learn")).toHaveAttribute("aria-current", "true");
   await keywords(page).focus();
-  await page.keyboard.press("Control+A");
+  await page.keyboard.press("ControlOrMeta+A");
   await page.keyboard.type("json");
   await expect(page.getByText("Top 5 for learn with “json”")).toBeVisible();
 });
 
 test("a new visit starts from the same view; nothing is kept or sent", async ({ page }) => {
-  const sent: string[] = [];
-  page.on("request", (request) => {
-    if (request.method() !== "GET") sent.push(request.url());
-  });
   await open(page);
+  // From here on, nothing the visitor does may send a request of any kind, GET included.
+  const sent: string[] = [];
+  page.on("request", (request) => sent.push(`${request.method()} ${request.url()}`));
   await brief(page, "Learn").click();
   await keywords(page).fill("secret words");
+  await expect(page.getByText("Top 5 for learn with “secret words”")).toBeVisible();
+  expect(sent).toEqual([]);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find a practical next move");
   await expect(keywords(page)).toHaveValue("json encoder");
-  expect(sent).toEqual([]);
+  // The reload itself fetches the page again, but never carries what was typed.
+  expect(sent.filter((entry) => /secret|words/i.test(entry))).toEqual([]);
+  expect(sent.filter((entry) => !entry.startsWith("GET "))).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
 });
 
@@ -145,7 +152,9 @@ test.describe("missing page", () => {
       "x-content-type-options": "nosniff",
       "referrer-policy": "strict-origin-when-cross-origin",
     });
-    expect(home.headers()["content-security-policy"]).toContain("frame-ancestors");
+    expect(home.headers()["content-security-policy"]).toBe(
+      "frame-ancestors 'self' https://bookchaowalit.com https://*.bookchaowalit.com",
+    );
     const response = await page.goto("/no-such-page");
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
