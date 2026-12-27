@@ -27,7 +27,7 @@ export function RankingDesk() {
         <h2>Briefs</h2>
         <ul className="as-lists">
           {INTENTS.map((item) => (
-            <ListButton key={item.id} label={item.label} count={rank(item.id, query).length} current={item.id === intent} onSelect={() => setIntent(item.id)} />
+            <ListButton key={item.id} label={item.label} count={rank(item.id, query, Number.POSITIVE_INFINITY).length} current={item.id === intent} onSelect={() => setIntent(item.id)} />
           ))}
         </ul>
         <p className="rd-side-note">The brief changes the weights. The catalog of {CATALOG_SIZE} projects stays the same.</p>

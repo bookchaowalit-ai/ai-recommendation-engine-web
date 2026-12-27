@@ -5,6 +5,8 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
 import RootLayout from "@/app/layout";
+import { CATEGORY_WEIGHTS } from "@/lib/rank";
+import { PROJECT_CATEGORIES } from "@/lib/related-projects";
 
 vi.mock("next/font/google", () => ({ Public_Sans: () => ({ variable: "font-body" }), Big_Shoulders: () => ({ variable: "font-display" }) }));
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -90,10 +92,12 @@ describe("Ranking Desk on the App shell", () => {
     expect(rows()[0].querySelector(".rd-why")?.textContent).toBe("Dev tools × make+3matches “regex”+4");
     expect($(".as-head p")?.textContent).toContain("with “regex”");
     search("zzzz");
-    // An unknown keyword adds nothing: Make still lists five picks from its category, and every brief counts its picks.
+    // An unknown keyword adds nothing: Make still lists five picks from its category, and every brief counts all the
+    // projects it can rank (not just the five shown), so the counts tell the briefs apart.
     expect(picks()).toHaveLength(5);
     expect(scores()).toEqual(["Score 3", "Score 3", "Score 3", "Score 3", "Score 3"]);
-    expect([...host.querySelectorAll(".as-lists .as-count")].map((c) => c.textContent)).toEqual(["5", "5", "5"]);
+    const eligible = (intent: "learn" | "make" | "ship") => PROJECT_CATEGORIES.filter((c) => (CATEGORY_WEIGHTS[c.id]?.[intent] ?? 0) > 0).reduce((sum, c) => sum + c.projects.length, 0);
+    expect([...host.querySelectorAll(".as-lists .as-count")].map((c) => c.textContent)).toEqual([eligible("learn"), eligible("make"), eligible("ship")].map(String));
   });
 
   it("shows the empty state when nothing scores and clears the keywords from it", async () => {
