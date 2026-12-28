@@ -11,6 +11,12 @@ keyword overlap. Every score is printed with its reasons.
   `lib/rank.ts` and are editorial.
 - The catalog is static and shipped with the app.
 
+## Offline experiment: a trained model
+
+`experiments/recommender/` compares a small matrix factorisation model with these rules and a
+popularity baseline on **made-up** ratings. Its README has the numbers, the command to repeat them
+and where the model does worse. The live page does not use it.
+
 ## Run
 
 ```bash
