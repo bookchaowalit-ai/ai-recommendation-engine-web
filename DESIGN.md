@@ -10,7 +10,7 @@ The page runs on the shared App shell (`APP-SHELL.md`): briefs in the sidebar, t
 scoring rules below. Its identity comes only from re-set shell tokens and `rd-` rules at the end of
 `app/globals.css`; `app/app-shell.css` stays a clean copy of the shell.
 
-- **Fonts.** Big Shoulders (700/800, `next/font`) for the brand, page and section titles, rank numbers, signal
+- **Fonts.** Big Shoulders (700/800, `app/fonts.ts`) for the brand, page and section titles, rank numbers, signal
   points and the score; Public Sans for everything you read. No Geist.
 - **Palette, light.** Page `#f3f6fa`, cards `#ffffff`, ink text `#0d1b2e` (16.0:1 / 17.3:1), muted `#4a5870`
   (6.6:1 / 7.2:1, 5.9:1 on the selected tint), ink blue `#1c3d8c` for links, focus, buttons and the score
