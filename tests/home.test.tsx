@@ -8,7 +8,6 @@ import RootLayout from "@/app/layout";
 import { CATEGORY_WEIGHTS } from "@/lib/rank";
 import { PROJECT_CATEGORIES } from "@/lib/related-projects";
 
-vi.mock("next/font/google", () => ({ Public_Sans: () => ({ variable: "font-body" }), Big_Shoulders: () => ({ variable: "font-display" }) }));
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 let root: Root;
@@ -148,7 +147,7 @@ describe("layout and metadata", () => {
   });
 
   it("puts the body and display font variables on <html>", () => {
-    expect(renderToString(<RootLayout><p>child</p></RootLayout>)).toContain('<html lang="en" class="font-body font-display">');
+    expect(renderToString(<RootLayout><p>child</p></RootLayout>)).toContain('<html lang="en" class="ff-rd-body ff-rd-display">');
   });
 
   it("defaults to the site's own domain when NEXT_PUBLIC_SITE_URL is unset", async () => {
