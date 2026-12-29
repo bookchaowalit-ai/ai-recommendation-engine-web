@@ -145,7 +145,7 @@ test("the MCP endpoint describes the app and refuses what it cannot do", async (
 });
 
 test.describe("missing page", () => {
-  test.use({ outage: true });
+  test.use({ missing: "/no-such-page" });
   test("security headers, and a real 404 page", async ({ page, request }) => {
     const home = await request.get("/");
     expect(home.headers()).toMatchObject({
