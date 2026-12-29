@@ -121,6 +121,7 @@ test("a new visit starts from the same view; nothing is kept or sent", async ({ 
   expect(sent.filter((entry) => /secret|words/i.test(entry))).toEqual([]);
   expect(sent.filter((entry) => !entry.startsWith("GET "))).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+  expect(await page.context().cookies()).toEqual([]);
 });
 
 test("the MCP endpoint describes the app and refuses what it cannot do", async ({ request }) => {
