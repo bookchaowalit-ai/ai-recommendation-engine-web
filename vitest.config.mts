@@ -8,7 +8,7 @@ export default defineConfig({
     include: ["tests/**/*.test.{ts,tsx}", "lib/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["app/**/*.{ts,tsx}", "components/**/*.tsx", "lib/**/*.ts"],
+      include: ["app/**/*.{ts,tsx}", "components/**/*.tsx", "lib/**/*.ts", "experiments/**/*.ts"],
       exclude: ["**/*.test.ts", "app/api/**"],
       // ADR-0004 coverage gate for this repo.
       thresholds: { lines: 90, statements: 90, functions: 90, branches: 80 },

@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
     "test:e2e": "node e2e/run.mjs",
-    "posttest": "npm run test:e2e"
+    "posttest": "npm run test:e2e",
+    "experiment": "node experiments/recommender/run.mjs"
   },
   "dependencies": {
     "next": "16.4.5",

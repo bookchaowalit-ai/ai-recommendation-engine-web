@@ -1,0 +1,68 @@
+{
+  "seed": 20261231,
+  "measure": "NDCG@10",
+  "training": {
+    "factors": 4,
+    "epochs": 60,
+    "learningRate": 0.02,
+    "regularisation": 0.05
+  },
+  "ratings": {
+    "train": 2861,
+    "heldOut": 2036
+  },
+  "loss": {
+    "before": 1.2923,
+    "after": 0.3397
+  },
+  "groups": {
+    "returning": {
+      "users": 232,
+      "model": 0.5924,
+      "rules": 0.4953,
+      "popularity": 0.581,
+      "random": 0.3152
+    },
+    "returning, learn": {
+      "users": 70,
+      "model": 0.532,
+      "rules": 0.4882,
+      "popularity": 0.5134,
+      "random": 0.3453
+    },
+    "returning, make": {
+      "users": 75,
+      "model": 0.5454,
+      "rules": 0.4358,
+      "popularity": 0.5558,
+      "random": 0.3285
+    },
+    "returning, ship": {
+      "users": 87,
+      "model": 0.6815,
+      "rules": 0.5523,
+      "popularity": 0.6571,
+      "random": 0.2795
+    },
+    "new": {
+      "users": 79,
+      "model": 0.4743,
+      "rules": 0.5046,
+      "popularity": 0.5251,
+      "random": 0.2889
+    }
+  },
+  "checkSeeds": {
+    "count": 10,
+    "modelWins": {
+      "returning": {
+        "rules": 10,
+        "popularity": 8
+      },
+      "new": {
+        "rules": 2,
+        "popularity": 0
+      }
+    }
+  }
+}
