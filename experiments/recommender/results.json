@@ -1,0 +1,106 @@
+{
+  "mixed": {
+    "model": {
+      "mean": 0.865,
+      "min": 0.822,
+      "max": 0.885,
+      "beatenByModel": 0
+    },
+    "rules": {
+      "mean": 0.81,
+      "min": 0.789,
+      "max": 0.839,
+      "beatenByModel": 10
+    },
+    "popularity": {
+      "mean": 0.811,
+      "min": 0.773,
+      "max": 0.854,
+      "beatenByModel": 10
+    },
+    "random": {
+      "mean": 0.669,
+      "min": 0.649,
+      "max": 0.683,
+      "beatenByModel": 10
+    }
+  },
+  "intentOnly": {
+    "model": {
+      "mean": 0.83,
+      "min": 0.819,
+      "max": 0.84,
+      "beatenByModel": 0
+    },
+    "rules": {
+      "mean": 0.865,
+      "min": 0.853,
+      "max": 0.868,
+      "beatenByModel": 0
+    },
+    "popularity": {
+      "mean": 0.661,
+      "min": 0.651,
+      "max": 0.67,
+      "beatenByModel": 10
+    },
+    "random": {
+      "mean": 0.655,
+      "min": 0.645,
+      "max": 0.669,
+      "beatenByModel": 10
+    }
+  },
+  "tasteOnly": {
+    "model": {
+      "mean": 0.776,
+      "min": 0.746,
+      "max": 0.816,
+      "beatenByModel": 0
+    },
+    "rules": {
+      "mean": 0.668,
+      "min": 0.657,
+      "max": 0.681,
+      "beatenByModel": 10
+    },
+    "popularity": {
+      "mean": 0.672,
+      "min": 0.651,
+      "max": 0.685,
+      "beatenByModel": 10
+    },
+    "random": {
+      "mean": 0.672,
+      "min": 0.657,
+      "max": 0.68,
+      "beatenByModel": 10
+    }
+  },
+  "appealOnly": {
+    "model": {
+      "mean": 0.863,
+      "min": 0.83,
+      "max": 0.906,
+      "beatenByModel": 0
+    },
+    "rules": {
+      "mean": 0.665,
+      "min": 0.639,
+      "max": 0.7,
+      "beatenByModel": 10
+    },
+    "popularity": {
+      "mean": 0.884,
+      "min": 0.849,
+      "max": 0.916,
+      "beatenByModel": 0
+    },
+    "random": {
+      "mean": 0.67,
+      "min": 0.628,
+      "max": 0.692,
+      "beatenByModel": 10
+    }
+  }
+}
